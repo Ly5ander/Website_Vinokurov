@@ -1,5 +1,5 @@
-// Каталог популярных товаров
-const catalog = [
+// Базовый каталог товаров
+const defaultCatalog = [
   { id: 1, name: "Молоко 3.2% (1 л)", desc: "Пастеризованное коровье молоко высшего сорта.", price: 95, cat: "Продукты", icon: "🥛" },
   { id: 2, name: "Хлеб зерновой (400 г)", desc: "Свежий нарезной хлеб с семенами подсолнечника и льна.", price: 65, cat: "Продукты", icon: "🍞" },
   { id: 3, name: "Бананы спелые (1 кг)", desc: "Сладкие отборные бананы из Эквадора.", price: 140, cat: "Продукты", icon: "🍌" },
@@ -14,24 +14,40 @@ const catalog = [
   { id: 12, name: "Витамин C (20 таб)", desc: "Шипучие таблетки для поддержки иммунитета.", price: 290, cat: "Аптека", icon: "💊" }
 ];
 
-// Словарь для автоопределения своих слов
+// Словарь автоопределения: корень -> [категория, иконка, единица по умолчанию]
 const keywords = [
-  { keys: ["молок", "сыр", "хлеб", "банан", "яблок", "мяс", "куриц", "яйц", "картош", "помидор", "огур", "макарон", "шоколад"], cat: "Продукты", icon: "🍏" },
-  { keys: ["вод", "сок", "чай", "кофе", "кол", "лимонад", "пив"], cat: "Напитки", icon: "🥤" },
-  { keys: ["мыл", "шампун", "порошок", "губк", "тряпк", "паст", "щетк", "бумаг", "салфетк", "пылесос"], cat: "Бытовое", icon: "🧼" },
-  { keys: ["таблетк", "витамин", "лекарств", "бинт", "пластыр", "капл"], cat: "Аптека", icon: "💊" }
+  { keys: ["яблок"], cat: "Продукты", icon: "🍎", unit: "1 кг" },
+  { keys: ["банан"], cat: "Продукты", icon: "🍌", unit: "1 кг" },
+  { keys: ["апельсин", "мандарин", "лимон"], cat: "Продукты", icon: "🍊", unit: "1 кг" },
+  { keys: ["груш", "виноград", "клубник", "арбуз"], cat: "Продукты", icon: "🍓", unit: "1 кг" },
+  { keys: ["картош", "помидор", "огур", "морков", "лук", "капуст"], cat: "Продукты", icon: "🥦", unit: "1 кг" },
+  { keys: ["мяс", "фарш", "говядин", "свинин"], cat: "Продукты", icon: "🥩", unit: "1 кг" },
+  { keys: ["куриц", "филе", "индейк"], cat: "Продукты", icon: "🍗", unit: "500 г" },
+  { keys: ["сыр", "творог", "сметан", "масло"], cat: "Продукты", icon: "🧀", unit: "200 г" },
+  { keys: ["сахар", "рис", "гречк", "макарон", "мук"], cat: "Продукты", icon: "🍝", unit: "1 кг" },
+  { keys: ["хлеб", "батон", "булк", "лаваш"], cat: "Продукты", icon: "🍞", unit: "1 шт" },
+  { keys: ["яйц"], cat: "Продукты", icon: "🥚", unit: "10 шт" },
+  { keys: ["шоколад", "конфет", "печень", "чипс"], cat: "Продукты", icon: "🍫", unit: "1 шт" },
+  { keys: ["молок", "кефир", "ряженк"], cat: "Продукты", icon: "🥛", unit: "1 л" },
+  { keys: ["вод", "сок", "лимонад", "кол", "пив", "чай", "кофе"], cat: "Напитки", icon: "🥤", unit: "1 л" },
+  { keys: ["мыл", "шампун", "гель"], cat: "Бытовое", icon: "🧼", unit: "1 шт" },
+  { keys: ["порошок", "губк", "тряпк", "паст", "щетк", "бумаг", "салфетк", "пылесос"], cat: "Бытовое", icon: "🧽", unit: "1 шт" },
+  { keys: ["таблетк", "витамин", "лекарств", "бинт", "пластыр", "капл"], cat: "Аптека", icon: "💊", unit: "1 уп" }
 ];
 
 function detectCustom(text) {
   const lower = text.toLowerCase();
   for (const item of keywords) {
-    if (item.keys.some(k => lower.includes(k))) return { cat: item.cat, icon: item.icon };
+    if (item.keys.some(k => lower.includes(k))) {
+      return { cat: item.cat, icon: item.icon, unit: item.unit };
+    }
   }
-  return { cat: "Продукты", icon: "🛍️" };
+  return { cat: "Продукты", icon: "🛍️", unit: "1 шт" };
 }
 
-let cart = JSON.parse(localStorage.getItem("buylist_cart")) || [];
-let history = JSON.parse(localStorage.getItem("buylist_history")) || [];
+let catalog = JSON.parse(localStorage.getItem("buylist_catalog_v3")) || defaultCatalog;
+let cart = JSON.parse(localStorage.getItem("buylist_cart_v3")) || [];
+let history = JSON.parse(localStorage.getItem("buylist_history_v3")) || [];
 let activeCategory = "Все";
 let discount = 0;
 let buyMode = "В магазине";
@@ -41,8 +57,9 @@ const grid = document.getElementById("catalogGrid");
 const searchInput = document.getElementById("searchInput");
 
 function saveState() {
-  localStorage.setItem("buylist_cart", JSON.stringify(cart));
-  localStorage.setItem("buylist_history", JSON.stringify(history));
+  localStorage.setItem("buylist_catalog_v3", JSON.stringify(catalog));
+  localStorage.setItem("buylist_cart_v3", JSON.stringify(cart));
+  localStorage.setItem("buylist_history_v3", JSON.stringify(history));
 }
 
 function renderCatalog() {
@@ -67,7 +84,6 @@ function renderCatalog() {
     </div>
   `).join("");
 }
-
 function addToCart(id) {
   const product = catalog.find(p => p.id === id);
   const existing = cart.find(c => c.id === id);
@@ -79,33 +95,51 @@ function addToCart(id) {
   updateUI();
 }
 
-// Добавление своего товара
 const customName = document.getElementById("customName");
+const customWeight = document.getElementById("customWeight");
 const customPrice = document.getElementById("customPrice");
 const customPreview = document.getElementById("customPreview");
 
 customName.addEventListener("input", () => {
-  customPreview.textContent = customName.value.trim() ? detectCustom(customName.value).icon : "🛍️";
+  const val = customName.value.trim();
+  if (!val) {
+    customPreview.textContent = "🛍️";
+    customWeight.placeholder = "Вес / шт (1 кг)";
+    return;
+  }
+  const detected = detectCustom(val);
+  customPreview.textContent = detected.icon;
+  customWeight.placeholder = detected.unit;
 });
 
 document.getElementById("customAddBtn").addEventListener("click", () => {
-  const name = customName.value.trim();
+  const rawName = customName.value.trim();
   const price = Math.max(0, parseInt(customPrice.value) || 0);
-  if (!name) return;
+  if (!rawName) return;
 
-  const info = detectCustom(name);
-  cart.push({
+  const info = detectCustom(rawName);
+  const weight = customWeight.value.trim() || info.unit;
+  const fullName = `${rawName} (${weight})`;
+
+  const newProduct = {
     id: Date.now(),
-    name,
+    name: fullName,
+    desc: `Добавленный пользователем товар • Категория: ${info.cat}.`,
     price,
     cat: info.cat,
-    icon: info.icon,
-    qty: 1,
-    bought: false
-  });
+    icon: info.icon
+  };
+
+  catalog.unshift(newProduct);
+  cart.push({ ...newProduct, qty: 1, bought: false });
+
   customName.value = "";
+  customWeight.value = "";
   customPrice.value = "";
   customPreview.textContent = "🛍️";
+  customWeight.placeholder = "Вес / шт (1 кг)";
+
+  renderCatalog();
   updateUI();
 });
 
@@ -172,7 +206,6 @@ function updateUI() {
   saveState();
 }
 
-// Промокод
 document.getElementById("applyPromoBtn").addEventListener("click", () => {
   const code = document.getElementById("promoInput").value.trim().toUpperCase();
   if (code === "SALE15") {
@@ -184,7 +217,6 @@ document.getElementById("applyPromoBtn").addEventListener("click", () => {
   }
 });
 
-// Оформление чека
 document.getElementById("checkoutBtn").addEventListener("click", () => {
   if (cart.length === 0) return alert("Добавьте товары в список!");
   const summary = cart.map(i => `${i.name} ×${i.qty}`).join(", ");
@@ -204,7 +236,6 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
   document.getElementById("historyModal").classList.add("open");
 });
 
-// Фильтры и переключатели
 document.querySelectorAll(".cat-pill").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
@@ -232,7 +263,6 @@ document.querySelectorAll(".pay-pill").forEach(btn => {
 
 searchInput.addEventListener("input", renderCatalog);
 
-// Модальные окна
 document.getElementById("cartBtn").addEventListener("click", () => {
   document.getElementById("cartModal").classList.add("open");
 });

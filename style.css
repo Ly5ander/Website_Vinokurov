@@ -101,6 +101,7 @@ body {
 .custom-add {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   background: var(--surface);
   padding: 10px 14px;
@@ -116,8 +117,10 @@ body {
   font-size: 14px;
   outline: none;
 }
-#customName { flex: 1; }
-#customPrice { width: 110px; }
+.custom-add input:focus { border-color: var(--accent); }
+#customName { flex: 1; min-width: 180px; }
+#customWeight { width: 130px; }
+#customPrice { width: 100px; }
 
 /* Поиск и категории */
 .controls { margin-bottom: 22px; }
