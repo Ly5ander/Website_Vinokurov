@@ -13,12 +13,29 @@
       <p id="counter">Куплено: 0 из 0</p>
     </header>
 
+    <!-- Этап 3: Ввод товара, количества и категории -->
     <div class="input-group">
       <input type="text" id="itemInput" placeholder="Что нужно купить?">
+      <input type="number" id="qtyInput" value="1" min="1" title="Количество">
+      <select id="categorySelect">
+        <option value="Продукты">Продукты</option>
+        <option value="Бытовое">Бытовое</option>
+        <option value="Другое">Другое</option>
+      </select>
       <button id="addBtn">+</button>
     </div>
 
+    <!-- Этап 2: Вкладки фильтрации -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="active">Купить</button>
+      <button class="filter-btn" data-filter="done">Купленные</button>
+    </div>
+
     <ul id="shoppingList"></ul>
+
+    <!-- Этап 2: Очистка купленных -->
+    <button id="clearDoneBtn" class="clear-btn">Очистить купленные</button>
   </div>
 
   <script src="script.js"></script>
