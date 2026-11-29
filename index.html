@@ -3,49 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BuyList — Умный список покупок</title>
+  <title>BuyList — Умный планировщик покупок</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="title-row">
-        <h1>🛒 BuyList</h1>
-        <button id="themeToggle" class="icon-btn" title="Сменить тему">🌙</button>
+  <!-- Шапка -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-title">🛒 BuyList</span>
+        <span class="brand-sub">Умный список покупок и расчёт бюджета</span>
       </div>
-      <div class="progress-info">
-        <span id="counter">Куплено: 0 из 0</span>
-        <span id="percent">0%</span>
-      </div>
-      <div class="progress-bar">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-    </header>
-
-    <div class="input-group">
-      <input type="text" id="itemInput" placeholder="Что нужно купить?">
-      <div class="input-controls">
-        <input type="number" id="qtyInput" value="1" min="1" title="Количество">
-        <select id="categorySelect">
-          <option value="Продукты">🍏 Продукты</option>
-          <option value="Бытовое">🧼 Бытовое</option>
-          <option value="Другое">📦 Другое</option>
-        </select>
-        <button id="addBtn" title="Добавить товар">+</button>
+      <div class="topbar-actions">
+        <button id="historyBtn" class="btn-outline">Чеки (<span id="historyCount">0</span>)</button>
+        <button id="cartBtn" class="btn-primary">
+          Список (<span id="cartCount">0</span>) • <span id="cartTotalTop">0 ₽</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">Все <span id="countAll">0</span></button>
-      <button class="filter-btn" data-filter="active">Купить <span id="countActive">0</span></button>
-      <button class="filter-btn" data-filter="done">Куплено <span id="countDone">0</span></button>
+  <main class="container">
+    <!-- Баннер -->
+    <section class="banner">
+      <h2>Скидка 15% по карте покупателя BuyList</h2>
+      <p>Введите промокод <strong>SALE15</strong> в списке покупок для пересчёта бюджета</p>
+    </section>
+
+    <!-- Добавление своего товара -->
+    <section class="custom-add">
+      <span id="customPreview" class="custom-icon">🛍️</span>
+      <input type="text" id="customName" placeholder="Добавить свой товар (например: Мыло, Бананы...)">
+      <input type="number" id="customPrice" placeholder="Цена ₽" min="0">
+      <button id="customAddBtn" class="btn-primary">+ Добавить</button>
+    </section>
+
+    <!-- Поиск и категории -->
+    <section class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Поиск товаров в каталоге...">
+      <div class="categories" id="categoryTabs">
+        <button class="cat-pill active" data-cat="Все">Все</button>
+        <button class="cat-pill" data-cat="Продукты">Продукты</button>
+        <button class="cat-pill" data-cat="Напитки">Напитки</button>
+        <button class="cat-pill" data-cat="Бытовое">Бытовое</button>
+        <button class="cat-pill" data-cat="Аптека">Аптека</button>
+      </div>
+    </section>
+
+    <!-- Сетка товаров -->
+    <section class="catalog-grid" id="catalogGrid"></section>
+  </main>
+
+  <!-- Модальное окно: Список покупок / Чек -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Мой список покупок</h3>
+        <button class="close-btn" onclick="closeModals()">✕</button>
+      </div>
+
+      <div id="cartItemsList" class="cart-list"></div>
+
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Промокод (SALE15)">
+        <button id="applyPromoBtn" class="btn-soft">Ок</button>
+      </div>
+
+      <div class="option-group">
+        <label>Формат покупки:</label>
+        <div class="pill-row">
+          <button type="button" class="mode-pill active" data-mode="В магазине">В магазине</button>
+          <button type="button" class="mode-pill" data-mode="Доставка">Доставка</button>
+        </div>
+        <input type="text" id="storeInput" value="Супермаркет у дома" placeholder="Название магазина или адрес">
+      </div>
+
+      <div class="option-group">
+        <label>Оплата:</label>
+        <div class="pill-row">
+          <button type="button" class="pay-pill active" data-pay="Картой">Картой</button>
+          <button type="button" class="pay-pill" data-pay="Наличными">Наличными</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="total-line">Итого: <span id="modalTotal">0 ₽</span></div>
+        <button id="checkoutBtn" class="btn-primary full-width">Завершить и сохранить чек</button>
+      </div>
     </div>
+  </div>
 
-    <ul id="shoppingList"></ul>
-    <div id="emptyState" class="empty-state">Список пуст. Добавьте первый товар!</div>
-
-    <div class="footer-actions">
-      <button id="clearDoneBtn" class="clear-btn">Очистить купленные</button>
+  <!-- Модальное окно: История чеков -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Мои чеки и покупки</h3>
+        <button class="close-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
     </div>
   </div>
 
