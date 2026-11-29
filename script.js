@@ -1,4 +1,4 @@
-const defaultCatalog = [
+const defaultCatalog = new Array(
   { id: 1, name: "Молоко 3.2% (1 л)", desc: "Пастеризованное коровье молоко высшего сорта.", price: 95, cat: "Продукты", icon: "🥛" },
   { id: 2, name: "Хлеб зерновой (400 г)", desc: "Свежий нарезной хлеб с семенами подсолнечника и льна.", price: 65, cat: "Продукты", icon: "🍞" },
   { id: 3, name: "Бананы спелые (1 кг)", desc: "Сладкие отборные бананы из Эквадора.", price: 140, cat: "Продукты", icon: "🍌" },
@@ -11,80 +11,53 @@ const defaultCatalog = [
   { id: 10, name: "Бумага туалетная (4 рул)", desc: "Мягкая трёхслойная бумага из 100% целлюлозы.", price: 180, cat: "Бытовое", icon: "🧻" },
   { id: 11, name: "Губки для посуды (5 шт)", desc: "Двухслойные поролоновые губки с абразивным слоем.", price: 85, cat: "Бытовое", icon: "🧽" },
   { id: 12, name: "Витамин C (20 таб)", desc: "Шипучие таблетки для поддержки иммунитета.", price: 290, cat: "Аптека", icon: "💊" }
-];
+);
 
-const exactRules = [
-  { keys: ["яблок"], cat: "Продукты", icon: "🍎", unit: "1 кг" },
-  { keys: ["банан"], cat: "Продукты", icon: "🍌", unit: "1 кг" },
-  { keys: ["апельсин", "мандарин", "лимон", "грейпфрут"], cat: "Продукты", icon: "🍊", unit: "1 кг" },
-  { keys: ["груш"], cat: "Продукты", icon: "🍐", unit: "1 кг" },
-  { keys: ["виноград"], cat: "Продукты", icon: "🍇", unit: "1 кг" },
-  { keys: ["клубник", "малин", "ягод", "черешн", "вишн"], cat: "Продукты", icon: "🍓", unit: "500 г" },
-  { keys: ["арбуз"], cat: "Продукты", icon: "🍉", unit: "1 шт" },
-  { keys: ["дын"], cat: "Продукты", icon: "🍈", unit: "1 шт" },
-  { keys: ["ананас"], cat: "Продукты", icon: "🍍", unit: "1 шт" },
-  { keys: ["персик", "нектарин", "абрикос"], cat: "Продукты", icon: "🍑", unit: "1 кг" },
-  { keys: ["киви"], cat: "Продукты", icon: "🥝", unit: "500 г" },
-  { keys: ["помидор", "томат"], cat: "Продукты", icon: "🍅", unit: "1 кг" },
-  { keys: ["огур"], cat: "Продукты", icon: "🥒", unit: "1 кг" },
-  { keys: ["картош", "картофел"], cat: "Продукты", icon: "🥔", unit: "1 кг" },
-  { keys: ["морков"], cat: "Продукты", icon: "🥕", unit: "1 кг" },
-  { keys: ["лук"], cat: "Продукты", icon: "🧅", unit: "1 кг" },
-  { keys: ["чеснок"], cat: "Продукты", icon: "🧄", unit: "1 шт" },
-  { keys: ["перец"], cat: "Продукты", icon: "🫑", unit: "500 г" },
-  { keys: ["баклажан"], cat: "Продукты", icon: "🍆", unit: "1 кг" },
-  { keys: ["кукуруз"], cat: "Продукты", icon: "🌽", unit: "1 шт" },
-  { keys: ["гриб", "шампиньон"], cat: "Продукты", icon: "🍄", unit: "400 г" },
-  { keys: ["капуст", "брокколи", "салат", "зелен", "укроп", "петрушк"], cat: "Продукты", icon: "🥦", unit: "1 шт" },
-  { keys: ["мяс", "фарш", "говядин", "свинин", "стейк", "шашлык"], cat: "Продукты", icon: "🥩", unit: "1 кг" },
-  { keys: ["куриц", "филе", "индейк", "крылышк", "бедр", "окороч"], cat: "Продукты", icon: "🍗", unit: "500 г" },
-  { keys: ["колбас", "сосиск", "ветчин", "бекон"], cat: "Продукты", icon: "🌭", unit: "400 г" },
-  { keys: ["рыб", "лосос", "семг", "форел", "селед", "тунец"], cat: "Продукты", icon: "🐟", unit: "500 г" },
-  { keys: ["кревет", "кальмар", "морепродукт"], cat: "Продукты", icon: "🦐", unit: "500 г" },
-  { keys: ["сыр"], cat: "Продукты", icon: "🧀", unit: "200 г" },
-  { keys: ["творог", "сметан", "масл", "йогурт"], cat: "Продукты", icon: "🧈", unit: "200 г" },
-  { keys: ["сахар", "сол", "спец"], cat: "Продукты", icon: "🧂", unit: "1 кг" },
-  { keys: ["рис", "гречк", "макарон", "спагетти", "мук", "овсянк", "круп"], cat: "Продукты", icon: "🍝", unit: "1 кг" },
-  { keys: ["хлеб", "батон", "булк", "лаваш", "багет"], cat: "Продукты", icon: "🍞", unit: "1 шт" },
-  { keys: ["круассан", "выпечк", "пирог"], cat: "Продукты", icon: "🥐", unit: "1 шт" },
-  { keys: ["яйц"], cat: "Продукты", icon: "🥚", unit: "10 шт" },
-  { keys: ["пельмен", "вареник"], cat: "Продукты", icon: "🥟", unit: "800 г" },
-  { keys: ["пицц"], cat: "Продукты", icon: "🍕", unit: "1 шт" },
-  { keys: ["бургер"], cat: "Продукты", icon: "🍔", unit: "1 шт" },
-  { keys: ["шоколад", "конфет"], cat: "Продукты", icon: "🍫", unit: "1 шт" },
-  { keys: ["печень", "пряник", "вафл"], cat: "Продукты", icon: "🍪", unit: "1 уп" },
-  { keys: ["торт", "пирожн"], cat: "Продукты", icon: "🍰", unit: "1 шт" },
-  { keys: ["морожен"], cat: "Продукты", icon: "🍦", unit: "1 шт" },
-  { keys: ["чипс", "попкорн", "сухарик"], cat: "Продукты", icon: "🍿", unit: "1 уп" },
-  { keys: ["орех", "семечк"], cat: "Продукты", icon: "🥜", unit: "200 г" },
-  { keys: ["мед", "мёд", "варень", "джем"], cat: "Продукты", icon: "🍯", unit: "300 г" },
-  { keys: ["молок", "кефир", "ряженк", "сливк"], cat: "Продукты", icon: "🥛", unit: "1 л" },
-  { keys: ["вод"], cat: "Напитки", icon: "💧", unit: "1.5 л" },
-  { keys: ["сок", "морс", "компот", "нектар"], cat: "Напитки", icon: "🧃", unit: "1 л" },
-  { keys: ["чай"], cat: "Напитки", icon: "🫖", unit: "1 уп" },
-  { keys: ["кофе", "капучино"], cat: "Напитки", icon: "☕", unit: "1 уп" },
-  { keys: ["лимонад", "кол", "газировк", "энергетик", "спрайт", "фанта"], cat: "Напитки", icon: "🥤", unit: "1 л" },
-  { keys: ["мыл", "шампун", "гель", "бальзам", "крем"], cat: "Бытовое", icon: "🧼", unit: "1 шт" },
-  { keys: ["бумаг", "салфетк", "полотенц"], cat: "Бытовое", icon: "🧻", unit: "1 уп" },
-  { keys: ["паст", "щетк"], cat: "Бытовое", icon: "🪥", unit: "1 шт" },
-  { keys: ["порошок", "стирк", "капсул"], cat: "Бытовое", icon: "🧺", unit: "1 уп" },
-  { keys: ["губк", "тряпк", "средств", "фейри", "пылесос", "швабр"], cat: "Бытовое", icon: "🧽", unit: "1 шт" },
-  { keys: ["батарейк", "лампочк", "зарядк", "кабель", "наушник"], cat: "Бытовое", icon: "🔋", unit: "1 шт" },
-  { keys: ["таблетк", "витамин", "лекарств", "парацетамол", "ибупрофен"], cat: "Аптека", icon: "💊", unit: "1 уп" },
-  { keys: ["бинт", "пластыр", "ват"], cat: "Аптека", icon: "🩹", unit: "1 уп" },
-  { keys: ["капл", "спрей", "маз", "сироп"], cat: "Аптека", icon: "🧴", unit: "1 шт" }
-];
+const exactRules = new Array(
+  { keys: new Array("яблок"), cat: "Продукты", icon: "🍎", unit: "1 кг" },
+  { keys: new Array("банан"), cat: "Продукты", icon: "🍌", unit: "1 кг" },
+  { keys: new Array("апельсин", "мандарин", "лимон"), cat: "Продукты", icon: "🍊", unit: "1 кг" },
+  { keys: new Array("груш"), cat: "Продукты", icon: "🍐", unit: "1 кг" },
+  { keys: new Array("виноград"), cat: "Продукты", icon: "🍇", unit: "1 кг" },
+  { keys: new Array("клубник", "малин", "ягод"), cat: "Продукты", icon: "🍓", unit: "500 г" },
+  { keys: new Array("арбуз"), cat: "Продукты", icon: "🍉", unit: "1 шт" },
+  { keys: new Array("помидор", "томат"), cat: "Продукты", icon: "🍅", unit: "1 кг" },
+  { keys: new Array("огур"), cat: "Продукты", icon: "🥒", unit: "1 кг" },
+  { keys: new Array("картош", "картофел"), cat: "Продукты", icon: "🥔", unit: "1 кг" },
+  { keys: new Array("морков"), cat: "Продукты", icon: "🥕", unit: "1 кг" },
+  { keys: new Array("лук"), cat: "Продукты", icon: "🧅", unit: "1 кг" },
+  { keys: new Array("чеснок"), cat: "Продукты", icon: "🧄", unit: "1 шт" },
+  { keys: new Array("перец"), cat: "Продукты", icon: "🫑", unit: "500 г" },
+  { keys: new Array("капуст", "брокколи", "салат", "зелен"), cat: "Продукты", icon: "🥦", unit: "1 шт" },
+  { keys: new Array("мяс", "фарш", "говядин", "свинин"), cat: "Продукты", icon: "🥩", unit: "1 кг" },
+  { keys: new Array("куриц", "филе", "индейк"), cat: "Продукты", icon: "🍗", unit: "500 г" },
+  { keys: new Array("рыб", "лосос", "семг", "форел"), cat: "Продукты", icon: "🐟", unit: "500 г" },
+  { keys: new Array("сыр"), cat: "Продукты", icon: "🧀", unit: "200 г" },
+  { keys: new Array("творог", "сметан", "масл", "йогурт"), cat: "Продукты", icon: "🧈", unit: "200 г" },
+  { keys: new Array("рис", "гречк", "макарон", "мук"), cat: "Продукты", icon: "🍝", unit: "1 кг" },
+  { keys: new Array("хлеб", "батон", "булк", "лаваш"), cat: "Продукты", icon: "🍞", unit: "1 шт" },
+  { keys: new Array("яйц"), cat: "Продукты", icon: "🥚", unit: "10 шт" },
+  { keys: new Array("шоколад", "конфет", "печень", "торт"), cat: "Продукты", icon: "🍫", unit: "1 шт" },
+  { keys: new Array("молок", "кефир", "ряженк"), cat: "Продукты", icon: "🥛", unit: "1 л" },
+  { keys: new Array("вод"), cat: "Напитки", icon: "💧", unit: "1.5 л" },
+  { keys: new Array("сок", "морс", "компот"), cat: "Напитки", icon: "🧃", unit: "1 л" },
+  { keys: new Array("чай"), cat: "Напитки", icon: "🫖", unit: "1 уп" },
+  { keys: new Array("кофе"), cat: "Напитки", icon: "☕", unit: "1 уп" },
+  { keys: new Array("лимонад", "кол", "газировк"), cat: "Напитки", icon: "🥤", unit: "1 л" },
+  { keys: new Array("мыл", "шампун", "гель"), cat: "Бытовое", icon: "🧼", unit: "1 шт" },
+  { keys: new Array("бумаг", "салфетк"), cat: "Бытовое", icon: "🧻", unit: "1 уп" },
+  { keys: new Array("губк", "тряпк", "порошок", "паст", "щетк"), cat: "Бытовое", icon: "🧽", unit: "1 шт" },
+  { keys: new Array("таблетк", "витамин", "лекарств", "бинт", "пластыр"), cat: "Аптека", icon: "💊", unit: "1 уп" }
+);
 
-const fallbackIcons = [
+const fallbackIcons = new Array(
   { cat: "Продукты", icon: "🥗", unit: "1 шт" },
   { cat: "Продукты", icon: "🍱", unit: "1 шт" },
   { cat: "Продукты", icon: "🥫", unit: "1 шт" },
-  { cat: "Продукты", icon: "🥪", unit: "1 шт" },
   { cat: "Напитки", icon: "🧋", unit: "1 л" },
   { cat: "Бытовое", icon: "🧴", unit: "1 шт" },
-  { cat: "Бытовое", icon: "📦", unit: "1 шт" },
   { cat: "Продукты", icon: "🛒", unit: "1 шт" }
-];
+);
 
 function detectCustom(text) {
   const lower = text.toLowerCase().trim();
@@ -97,13 +70,13 @@ function detectCustom(text) {
   for (let i = 0; i < lower.length; i++) {
     hash = lower.charCodeAt(i) + ((hash << 5) - hash);
   }
-  const picked = fallbackIcons[Math.abs(hash) % fallbackIcons.length];
+  const picked = fallbackIcons.at(Math.abs(hash) % fallbackIcons.length);
   return { cat: picked.cat, icon: picked.icon, unit: picked.unit };
 }
-let catalog = JSON.parse(localStorage.getItem("buylist_catalog_v5")) || defaultCatalog;
-let cart = JSON.parse(localStorage.getItem("buylist_cart_v5")) || [];
-let history = JSON.parse(localStorage.getItem("buylist_history_v5")) || [];
-let budgetLimit = parseInt(localStorage.getItem("buylist_budget_v5")) || 2000;
+let catalog = JSON.parse(localStorage.getItem("buylist_catalog_v6")) || defaultCatalog;
+let cart = JSON.parse(localStorage.getItem("buylist_cart_v6")) || new Array();
+let history = JSON.parse(localStorage.getItem("buylist_history_v6")) || new Array();
+let balance = localStorage.getItem("buylist_balance_v6") !== null ? parseInt(localStorage.getItem("buylist_balance_v6")) : 2000;
 let activeCategory = "Все";
 let discount = 0;
 let buyMode = "В магазине";
@@ -111,8 +84,6 @@ let payMethod = "Картой";
 
 const grid = document.getElementById("catalogGrid");
 const searchInput = document.getElementById("searchInput");
-const budgetInput = document.getElementById("budgetInput");
-budgetInput.value = budgetLimit;
 
 function showToast(msg) {
   const container = document.getElementById("toastContainer");
@@ -124,10 +95,10 @@ function showToast(msg) {
 }
 
 function saveState() {
-  localStorage.setItem("buylist_catalog_v5", JSON.stringify(catalog));
-  localStorage.setItem("buylist_cart_v5", JSON.stringify(cart));
-  localStorage.setItem("buylist_history_v5", JSON.stringify(history));
-  localStorage.setItem("buylist_budget_v5", budgetLimit);
+  localStorage.setItem("buylist_catalog_v6", JSON.stringify(catalog));
+  localStorage.setItem("buylist_cart_v6", JSON.stringify(cart));
+  localStorage.setItem("buylist_history_v6", JSON.stringify(history));
+  localStorage.setItem("buylist_balance_v6", balance);
 }
 
 function renderCatalog() {
@@ -159,7 +130,6 @@ function renderCatalog() {
   }).join("");
 }
 
-
 function addToCart(id, silent = false) {
   const product = catalog.find(p => p.id === id);
   if (!product) return;
@@ -173,7 +143,6 @@ function addToCart(id, silent = false) {
   updateUI();
 }
 
-// Готовые наборы
 function applyPreset(type) {
   const presets = {
     breakfast: new Array(1, 2, 5, 6),
@@ -185,10 +154,28 @@ function applyPreset(type) {
     dinner: "🍗 Набор «На ужин» добавлен в список!",
     clean: "🧼 Набор «Для уборки» добавлен в список!"
   };
-  (presets[type] || []).forEach(id => addToCart(id, true));
+  (presets[type] || new Array()).forEach(id => addToCart(id, true));
   showToast(labels[type]);
 }
 
+function addMoney(amount) {
+  const sum = parseInt(amount) || 0;
+  if (sum <= 0) return showToast("Введите корректную сумму!");
+  balance += sum;
+  showToast(`💳 Кошелёк пополнен на +${sum} ₽`);
+  updateUI();
+}
+
+document.getElementById("topUpBtn").addEventListener("click", () => {
+  document.getElementById("walletModal").classList.add("open");
+});
+
+document.getElementById("confirmDepositBtn").addEventListener("click", () => {
+  const inp = document.getElementById("depositInput");
+  addMoney(inp.value);
+  inp.value = "";
+  closeModals();
+});
 const customName = document.getElementById("customName");
 const customWeight = document.getElementById("customWeight");
 const customPrice = document.getElementById("customPrice");
@@ -234,18 +221,21 @@ document.getElementById("customAddBtn").addEventListener("click", () => {
   customPreview.textContent = "🛍️";
   customWeight.placeholder = "Вес / шт (1 кг)";
 
-  renderCatalog();
   updateUI();
 });
 
 function changeQty(index, delta) {
-  cart[index].qty += delta;
-  if (cart[index].qty <= 0) cart.splice(index, 1);
+  const item = cart.at(index);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart.splice(index, 1);
   updateUI();
 }
 
 function toggleBought(index) {
-  cart[index].bought = !cart[index].bought;
+  const item = cart.at(index);
+  if (!item) return;
+  item.bought = !item.bought;
   updateUI();
 }
 
@@ -258,22 +248,27 @@ function updateUI() {
   const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalSum = calcTotal();
 
+  document.getElementById("balanceDisplay").textContent = `${balance} ₽`;
+  document.getElementById("walletModalBalance").textContent = `${balance} ₽`;
   document.getElementById("cartCount").textContent = totalCount;
   document.getElementById("cartTotalTop").textContent = `${totalSum} ₽`;
   document.getElementById("modalTotal").textContent = `${totalSum} ₽`;
   document.getElementById("historyCount").textContent = history.length;
 
-  // Проверка лимита бюджета
   const cartBtn = document.getElementById("cartBtn");
   const budgetStatus = document.getElementById("budgetStatus");
-  if (budgetLimit > 0 && totalSum > budgetLimit) {
+  const modalBalanceHint = document.getElementById("modalBalanceHint");
+
+  if (totalSum > balance) {
     cartBtn.classList.add("over-budget");
     budgetStatus.classList.add("warn");
-    budgetStatus.textContent = `Превышение бюджета на ${totalSum - budgetLimit} ₽ ⚠️`;
+    budgetStatus.textContent = `Не хватает ${totalSum - balance} ₽ ⚠️`;
+    modalBalanceHint.innerHTML = `<span style="color:#dc2626;font-weight:700;">Недостаточно средств (баланс: ${balance} ₽). Пополните кошелёк!</span>`;
   } else {
     cartBtn.classList.remove("over-budget");
     budgetStatus.classList.remove("warn");
-    budgetStatus.textContent = `В рамках бюджета (${budgetLimit} ₽) ✓`;
+    budgetStatus.textContent = `Остаток после покупки: ${balance - totalSum} ₽ ✓`;
+    modalBalanceHint.textContent = `Доступно на счёте: ${balance} ₽ • После оплаты останется: ${balance - totalSum} ₽`;
   }
 
   const cartList = document.getElementById("cartItemsList");
@@ -303,10 +298,10 @@ function updateUI() {
       <div class="history-card">
         <div class="history-top">
           <span>Чек #${order.num}</span>
-          <span class="history-status">Куплено ✓</span>
+          <span class="history-status">Оплачено ✓</span>
         </div>
         <div class="history-items">${order.summary}</div>
-        <div class="history-meta">${order.mode}: ${order.place} • ${order.pay} • Итого: ${order.total} ₽</div>
+        <div class="history-meta">${order.mode}: ${order.place} • ${order.pay} • Списано: ${order.total} ₽</div>
       </div>
     `).join("");
   }
@@ -314,11 +309,6 @@ function updateUI() {
   saveState();
   renderCatalog();
 }
-
-budgetInput.addEventListener("input", () => {
-  budgetLimit = Math.max(0, parseInt(budgetInput.value) || 0);
-  updateUI();
-});
 
 document.getElementById("copyListBtn").addEventListener("click", () => {
   if (cart.length === 0) return showToast("Список пуст!");
@@ -340,6 +330,12 @@ document.getElementById("applyPromoBtn").addEventListener("click", () => {
 
 document.getElementById("checkoutBtn").addEventListener("click", () => {
   if (cart.length === 0) return showToast("Добавьте товары в список!");
+  const total = calcTotal();
+  if (total > balance) {
+    return showToast(`❌ Недостаточно средств! Пополните кошелёк на ${total - balance} ₽`);
+  }
+
+  balance -= total;
   const summary = cart.map(i => `${i.name} ×${i.qty}`).join(", ");
   history.unshift({
     num: Math.floor(1000 + Math.random() * 9000),
@@ -347,14 +343,14 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
     mode: buyMode,
     place: document.getElementById("storeInput").value || "Супермаркет",
     pay: payMethod,
-    total: calcTotal()
+    total
   });
-  cart = [];
+  cart = new Array();
   discount = 0;
   document.getElementById("promoInput").value = "";
   updateUI();
   closeModals();
-  showToast("✅ Чек сохранён в историю!");
+  showToast(`✅ Оплачено ${total} ₽! Остаток: ${balance} ₽`);
   document.getElementById("historyModal").classList.add("open");
 });
 
@@ -395,5 +391,4 @@ function closeModals() {
   document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
 }
 
-renderCatalog();
 updateUI();

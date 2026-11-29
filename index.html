@@ -12,13 +12,12 @@
     <div class="container topbar-inner">
       <div class="brand">
         <span class="brand-title">🛒 BuyList</span>
-        <span class="brand-sub">Умный список покупок и расчёт бюджета</span>
+        <span class="brand-sub">Умный список покупок и кошелёк</span>
       </div>
       <div class="topbar-actions">
-        <div class="budget-box" title="Укажите лимит трат на магазин">
-          <span>Лимит:</span>
-          <input type="number" id="budgetInput" value="2000" min="0" step="100">
-          <span>₽</span>
+        <div class="wallet-box" title="Ваш текущий баланс">
+          <span>💳 Баланс: <strong id="balanceDisplay">2000 ₽</strong></span>
+          <button id="topUpBtn" class="topup-btn" title="Пополнить баланс">+ Пополнить</button>
         </div>
         <button id="historyBtn" class="btn-outline">Чеки (<span id="historyCount">0</span>)</button>
         <button id="cartBtn" class="btn-primary">
@@ -35,7 +34,7 @@
         <h2>Скидка 15% по карте покупателя BuyList</h2>
         <p>Введите промокод <strong>SALE15</strong> в списке покупок для пересчёта бюджета</p>
       </div>
-      <div id="budgetStatus" class="budget-badge">Бюджет в норме ✓</div>
+      <div id="budgetStatus" class="budget-badge">Хватает на покупки ✓</div>
     </section>
 
     <!-- Готовые наборы в 1 клик -->
@@ -70,6 +69,26 @@
     <!-- Сетка товаров -->
     <section class="catalog-grid" id="catalogGrid"></section>
   </main>
+
+  <!-- Модальное окно: Пополнение баланса -->
+  <div class="modal-backdrop" id="walletModal">
+    <div class="modal" style="max-width: 380px;">
+      <div class="modal-header">
+        <h3>Пополнить кошелёк</h3>
+        <button class="close-btn" onclick="closeModals()">✕</button>
+      </div>
+      <p style="font-size:13px;color:#64748b;margin-top:0;">Текущий баланс: <strong id="walletModalBalance">2000 ₽</strong></p>
+      <div class="quick-sums">
+        <button type="button" class="btn-soft" onclick="addMoney(500)">+500 ₽</button>
+        <button type="button" class="btn-soft" onclick="addMoney(1000)">+1000 ₽</button>
+        <button type="button" class="btn-soft" onclick="addMoney(3000)">+3000 ₽</button>
+      </div>
+      <div class="promo-row">
+        <input type="number" id="depositInput" placeholder="Другая сумма (₽)" min="1">
+        <button id="confirmDepositBtn" class="btn-primary" style="border-radius:10px;">Внести</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Модальное окно: Список покупок / Чек -->
   <div class="modal-backdrop" id="cartModal">
@@ -108,7 +127,8 @@
           <span>Итого: <span id="modalTotal">0 ₽</span></span>
           <button id="copyListBtn" class="btn-soft" title="Скопировать текстом">📋 Скопировать</button>
         </div>
-        <button id="checkoutBtn" class="btn-primary full-width">Завершить и сохранить чек</button>
+        <div id="modalBalanceHint" style="font-size:12px;color:#64748b;margin-bottom:10px;"></div>
+        <button id="checkoutBtn" class="btn-primary full-width">Оплатить и сохранить чек</button>
       </div>
     </div>
   </div>
@@ -124,7 +144,7 @@
     </div>
   </div>
 
-  <!-- Контейнер для красивых уведомлений -->
+  <!-- Уведомления -->
   <div id="toastContainer" class="toast-container"></div>
 
   <script src="script.js"></script>
