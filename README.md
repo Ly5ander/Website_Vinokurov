@@ -110,7 +110,7 @@ balance -= total;
    ```bash
    cd Website_Vinokurov
    ```
-3. Откройте файл `index.html` двойным кликом в любом браузере (Chrome, Opera GX, Edge) или запустите через расширение **Live Server** в VS Code.
+3. Откройте файл `index.html` двойным кликом через **Проводник Windows** (в любом браузере: Chrome, Opera GX, Edge) или нажмите правой кнопкой мыши на вкладку `index.html` в VS Code и выберите **Open in Integrated Browser**.
 
 > **Примечание:** Для работы сайта не требуется установка сторонних библиотек или запуск локального сервера — проект написан на чистом стеке **HTML5 + CSS3 + Vanilla JavaScript**.
 
