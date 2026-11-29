@@ -16,6 +16,7 @@ const defaultCatalog = new Array(
 const exactRules = new Array(
   { keys: new Array("яблок"), cat: "Продукты", icon: "🍎", unit: "1 кг" },
   { keys: new Array("банан"), cat: "Продукты", icon: "🍌", unit: "1 кг" },
+  { keys: new Array("авокадо"), cat: "Продукты", icon: "🥑", unit: "1 шт" },
   { keys: new Array("апельсин", "мандарин", "лимон"), cat: "Продукты", icon: "🍊", unit: "1 кг" },
   { keys: new Array("груш"), cat: "Продукты", icon: "🍐", unit: "1 кг" },
   { keys: new Array("виноград"), cat: "Продукты", icon: "🍇", unit: "1 кг" },
@@ -32,6 +33,10 @@ const exactRules = new Array(
   { keys: new Array("мяс", "фарш", "говядин", "свинин"), cat: "Продукты", icon: "🥩", unit: "1 кг" },
   { keys: new Array("куриц", "филе", "индейк"), cat: "Продукты", icon: "🍗", unit: "500 г" },
   { keys: new Array("рыб", "лосос", "семг", "форел"), cat: "Продукты", icon: "🐟", unit: "500 г" },
+  { keys: new Array("пельмен", "вареник", "мант", "хинкал"), cat: "Продукты", icon: "🥟", unit: "800 г" },
+  { keys: new Array("шаурм", "шаверм", "ролл", "буритто"), cat: "Продукты", icon: "🌯", unit: "1 шт" },
+  { keys: new Array("фисташ", "кешью", "орех", "миндал", "семечк"), cat: "Продукты", icon: "🥜", unit: "200 г" },
+  { keys: new Array("майонез", "кетчуп", "соус", "горчиц"), cat: "Продукты", icon: "🥫", unit: "250 г" },
   { keys: new Array("сыр"), cat: "Продукты", icon: "🧀", unit: "200 г" },
   { keys: new Array("творог", "сметан", "масл", "йогурт"), cat: "Продукты", icon: "🧈", unit: "200 г" },
   { keys: new Array("рис", "гречк", "макарон", "мук"), cat: "Продукты", icon: "🍝", unit: "1 кг" },
@@ -44,20 +49,24 @@ const exactRules = new Array(
   { keys: new Array("чай"), cat: "Напитки", icon: "🫖", unit: "1 уп" },
   { keys: new Array("кофе"), cat: "Напитки", icon: "☕", unit: "1 уп" },
   { keys: new Array("лимонад", "кол", "газировк"), cat: "Напитки", icon: "🥤", unit: "1 л" },
-  { keys: new Array("мыл", "шампун", "гель"), cat: "Бытовое", icon: "🧼", unit: "1 шт" },
+  { keys: new Array("мыл"), cat: "Бытовое", icon: "🧼", unit: "1 шт" },
+  { keys: new Array("шампун", "гель", "бальзам", "крем"), cat: "Бытовое", icon: "🧴", unit: "300 мл" },
   { keys: new Array("бумаг", "салфетк"), cat: "Бытовое", icon: "🧻", unit: "1 уп" },
   { keys: new Array("губк", "тряпк", "порошок", "паст", "щетк"), cat: "Бытовое", icon: "🧽", unit: "1 шт" },
-  { keys: new Array("таблетк", "витамин", "лекарств", "бинт", "пластыр"), cat: "Аптека", icon: "💊", unit: "1 уп" }
+  { keys: new Array("батарейк", "аккумулятор", "зарядк", "кабель"), cat: "Бытовое", icon: "🔋", unit: "1 уп" },
+  { keys: new Array("носк", "перчатк", "шапк", "футболк"), cat: "Бытовое", icon: "🧦", unit: "1 пара" },
+  { keys: new Array("корм", "наполнител"), cat: "Бытовое", icon: "🐾", unit: "1 уп" },
+  { keys: new Array("таблетк", "витамин", "лекарств", "бинт", "пластыр"), cat: "Аптека", icon: "💊", unit: "1 уп" },
+  { keys: new Array("йод", "зеленк", "перекис", "капл", "спрей"), cat: "Аптека", icon: "🧪", unit: "1 шт" },
+  { keys: new Array("градусник", "термометр"), cat: "Аптека", icon: "🌡️", unit: "1 шт" }
 );
 
 const fallbackIcons = new Array(
-  { cat: "Продукты", icon: "🥗", unit: "1 шт" },
-  { cat: "Продукты", icon: "🍱", unit: "1 шт" },
-  { cat: "Продукты", icon: "🥫", unit: "1 шт" },
-  { cat: "Напитки", icon: "🧋", unit: "1 л" },
-  { cat: "Бытовое", icon: "🧴", unit: "1 шт" },
-  { cat: "Продукты", icon: "🛒", unit: "1 шт" }
+  { cat: "Продукты", icon: "🛒", unit: "1 шт" },
+  { cat: "Продукты", icon: "🛍️", unit: "1 шт" },
+  { cat: "Бытовое", icon: "📦", unit: "1 шт" }
 );
+
 
 function detectCustom(text) {
   const lower = text.toLowerCase().trim();
