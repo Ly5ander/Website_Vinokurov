@@ -29,7 +29,7 @@ const exactRules = new Array(
   { keys: new Array("лук"), cat: "Продукты", icon: "🧅", unit: "1 кг" },
   { keys: new Array("чеснок"), cat: "Продукты", icon: "🧄", unit: "1 шт" },
   { keys: new Array("перец"), cat: "Продукты", icon: "🫑", unit: "500 г" },
-  { keys: new Array("капуст", "брокколи", "салат", "зелен"), cat: "Продукты", icon: "🥦", unit: "1 шт" },
+  { keys: new Array("капуст", "брокколи", "салат", "укроп", "петрушк"), cat: "Продукты", icon: "🥦", unit: "1 шт" },
   { keys: new Array("мяс", "фарш", "говядин", "свинин"), cat: "Продукты", icon: "🥩", unit: "1 кг" },
   { keys: new Array("куриц", "филе", "индейк"), cat: "Продукты", icon: "🍗", unit: "500 г" },
   { keys: new Array("рыб", "лосос", "семг", "форел"), cat: "Продукты", icon: "🐟", unit: "500 г" },
@@ -69,7 +69,7 @@ const fallbackIcons = new Array(
 
 
 function detectCustom(text) {
-  const lower = text.toLowerCase().trim();
+  const lower = text.toLowerCase().trim().replace(/ё/g, "е");
   for (const item of exactRules) {
     if (item.keys.some(k => lower.includes(k))) {
       return { cat: item.cat, icon: item.icon, unit: item.unit };
