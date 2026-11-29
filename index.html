@@ -3,39 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BuyList — Список покупок</title>
+  <title>BuyList — Умный список покупок</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app">
     <header>
-      <h1>🛒 BuyList</h1>
-      <p id="counter">Куплено: 0 из 0</p>
+      <div class="title-row">
+        <h1>🛒 BuyList</h1>
+        <button id="themeToggle" class="icon-btn" title="Сменить тему">🌙</button>
+      </div>
+      <div class="progress-info">
+        <span id="counter">Куплено: 0 из 0</span>
+        <span id="percent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
     </header>
 
-    <!-- Этап 3: Ввод товара, количества и категории -->
     <div class="input-group">
       <input type="text" id="itemInput" placeholder="Что нужно купить?">
-      <input type="number" id="qtyInput" value="1" min="1" title="Количество">
-      <select id="categorySelect">
-        <option value="Продукты">Продукты</option>
-        <option value="Бытовое">Бытовое</option>
-        <option value="Другое">Другое</option>
-      </select>
-      <button id="addBtn">+</button>
+      <div class="input-controls">
+        <input type="number" id="qtyInput" value="1" min="1" title="Количество">
+        <select id="categorySelect">
+          <option value="Продукты">🍏 Продукты</option>
+          <option value="Бытовое">🧼 Бытовое</option>
+          <option value="Другое">📦 Другое</option>
+        </select>
+        <button id="addBtn" title="Добавить товар">+</button>
+      </div>
     </div>
 
-    <!-- Этап 2: Вкладки фильтрации -->
     <div class="filters">
-      <button class="filter-btn active" data-filter="all">Все</button>
-      <button class="filter-btn" data-filter="active">Купить</button>
-      <button class="filter-btn" data-filter="done">Купленные</button>
+      <button class="filter-btn active" data-filter="all">Все <span id="countAll">0</span></button>
+      <button class="filter-btn" data-filter="active">Купить <span id="countActive">0</span></button>
+      <button class="filter-btn" data-filter="done">Куплено <span id="countDone">0</span></button>
     </div>
 
     <ul id="shoppingList"></ul>
+    <div id="emptyState" class="empty-state">Список пуст. Добавьте первый товар!</div>
 
-    <!-- Этап 2: Очистка купленных -->
-    <button id="clearDoneBtn" class="clear-btn">Очистить купленные</button>
+    <div class="footer-actions">
+      <button id="clearDoneBtn" class="clear-btn">Очистить купленные</button>
+    </div>
   </div>
 
   <script src="script.js"></script>
