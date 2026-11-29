@@ -14,40 +14,99 @@ const defaultCatalog = [
   { id: 12, name: "Витамин C (20 таб)", desc: "Шипучие таблетки для поддержки иммунитета.", price: 290, cat: "Аптека", icon: "💊" }
 ];
 
-// Словарь автоопределения: корень -> [категория, иконка, единица по умолчанию]
-const keywords = [
+// Расширенный словарь: точная иконка и единица измерения для популярных слов
+const exactRules = [
   { keys: ["яблок"], cat: "Продукты", icon: "🍎", unit: "1 кг" },
   { keys: ["банан"], cat: "Продукты", icon: "🍌", unit: "1 кг" },
-  { keys: ["апельсин", "мандарин", "лимон"], cat: "Продукты", icon: "🍊", unit: "1 кг" },
-  { keys: ["груш", "виноград", "клубник", "арбуз"], cat: "Продукты", icon: "🍓", unit: "1 кг" },
-  { keys: ["картош", "помидор", "огур", "морков", "лук", "капуст"], cat: "Продукты", icon: "🥦", unit: "1 кг" },
-  { keys: ["мяс", "фарш", "говядин", "свинин"], cat: "Продукты", icon: "🥩", unit: "1 кг" },
-  { keys: ["куриц", "филе", "индейк"], cat: "Продукты", icon: "🍗", unit: "500 г" },
-  { keys: ["сыр", "творог", "сметан", "масло"], cat: "Продукты", icon: "🧀", unit: "200 г" },
-  { keys: ["сахар", "рис", "гречк", "макарон", "мук"], cat: "Продукты", icon: "🍝", unit: "1 кг" },
-  { keys: ["хлеб", "батон", "булк", "лаваш"], cat: "Продукты", icon: "🍞", unit: "1 шт" },
+  { keys: ["апельсин", "мандарин", "лимон", "грейпфрут"], cat: "Продукты", icon: "🍊", unit: "1 кг" },
+  { keys: ["груш"], cat: "Продукты", icon: "🍐", unit: "1 кг" },
+  { keys: ["виноград"], cat: "Продукты", icon: "🍇", unit: "1 кг" },
+  { keys: ["клубник", "малин", "ягод", "черешн", "вишн"], cat: "Продукты", icon: "🍓", unit: "500 г" },
+  { keys: ["арбуз"], cat: "Продукты", icon: "🍉", unit: "1 шт" },
+  { keys: ["дын"], cat: "Продукты", icon: "🍈", unit: "1 шт" },
+  { keys: ["ананас"], cat: "Продукты", icon: "🍍", unit: "1 шт" },
+  { keys: ["персик", "нектарин", "абрикос"], cat: "Продукты", icon: "🍑", unit: "1 кг" },
+  { keys: ["киви"], cat: "Продукты", icon: "🥝", unit: "500 г" },
+  { keys: ["помидор", "томат"], cat: "Продукты", icon: "🍅", unit: "1 кг" },
+  { keys: ["огур"], cat: "Продукты", icon: "🥒", unit: "1 кг" },
+  { keys: ["картош", "картофел"], cat: "Продукты", icon: "🥔", unit: "1 кг" },
+  { keys: ["морков"], cat: "Продукты", icon: "🥕", unit: "1 кг" },
+  { keys: ["лук"], cat: "Продукты", icon: "🧅", unit: "1 кг" },
+  { keys: ["чеснок"], cat: "Продукты", icon: "🧄", unit: "1 шт" },
+  { keys: ["перец"], cat: "Продукты", icon: "🫑", unit: "500 г" },
+  { keys: ["баклажан"], cat: "Продукты", icon: "🍆", unit: "1 кг" },
+  { keys: ["кукуруз"], cat: "Продукты", icon: "🌽", unit: "1 шт" },
+  { keys: ["гриб", "шампиньон"], cat: "Продукты", icon: "🍄", unit: "400 г" },
+  { keys: ["капуст", "брокколи", "салат", "зелен", "укроп", "петрушк"], cat: "Продукты", icon: "🥦", unit: "1 шт" },
+  { keys: ["мяс", "фарш", "говядин", "свинин", "стейк", "шашлык"], cat: "Продукты", icon: "🥩", unit: "1 кг" },
+  { keys: ["куриц", "филе", "индейк", "крылышк", "бедр", "окороч"], cat: "Продукты", icon: "🍗", unit: "500 г" },
+  { keys: ["колбас", "сосиск", "ветчин", "бекон"], cat: "Продукты", icon: "🌭", unit: "400 г" },
+  { keys: ["рыб", "лосос", "семг", "форел", "селед", "тунец"], cat: "Продукты", icon: "🐟", unit: "500 г" },
+  { keys: ["кревет", "кальмар", "морепродукт"], cat: "Продукты", icon: "🦐", unit: "500 г" },
+  { keys: ["сыр"], cat: "Продукты", icon: "🧀", unit: "200 г" },
+  { keys: ["творог", "сметан", "масл", "йогурт"], cat: "Продукты", icon: "🧈", unit: "200 г" },
+  { keys: ["сахар", "сол", "спец"], cat: "Продукты", icon: "🧂", unit: "1 кг" },
+  { keys: ["рис", "гречк", "макарон", "спагетти", "мук", "овсянк", "круп"], cat: "Продукты", icon: "🍝", unit: "1 кг" },
+  { keys: ["хлеб", "батон", "булк", "лаваш", "багет"], cat: "Продукты", icon: "🍞", unit: "1 шт" },
+  { keys: ["круассан", "выпечк", "пирог"], cat: "Продукты", icon: "🥐", unit: "1 шт" },
   { keys: ["яйц"], cat: "Продукты", icon: "🥚", unit: "10 шт" },
-  { keys: ["шоколад", "конфет", "печень", "чипс"], cat: "Продукты", icon: "🍫", unit: "1 шт" },
-  { keys: ["молок", "кефир", "ряженк"], cat: "Продукты", icon: "🥛", unit: "1 л" },
-  { keys: ["вод", "сок", "лимонад", "кол", "пив", "чай", "кофе"], cat: "Напитки", icon: "🥤", unit: "1 л" },
-  { keys: ["мыл", "шампун", "гель"], cat: "Бытовое", icon: "🧼", unit: "1 шт" },
-  { keys: ["порошок", "губк", "тряпк", "паст", "щетк", "бумаг", "салфетк", "пылесос"], cat: "Бытовое", icon: "🧽", unit: "1 шт" },
-  { keys: ["таблетк", "витамин", "лекарств", "бинт", "пластыр", "капл"], cat: "Аптека", icon: "💊", unit: "1 уп" }
+  { keys: ["пельмен", "вареник"], cat: "Продукты", icon: "🥟", unit: "800 г" },
+  { keys: ["пицц"], cat: "Продукты", icon: "🍕", unit: "1 шт" },
+  { keys: ["бургер"], cat: "Продукты", icon: "🍔", unit: "1 шт" },
+  { keys: ["шоколад", "конфет"], cat: "Продукты", icon: "🍫", unit: "1 шт" },
+  { keys: ["печень", "пряник", "вафл"], cat: "Продукты", icon: "🍪", unit: "1 уп" },
+  { keys: ["торт", "пирожн"], cat: "Продукты", icon: "🍰", unit: "1 шт" },
+  { keys: ["морожен"], cat: "Продукты", icon: "🍦", unit: "1 шт" },
+  { keys: ["чипс", "попкорн", "сухарик"], cat: "Продукты", icon: "🍿", unit: "1 уп" },
+  { keys: ["орех", "семечк"], cat: "Продукты", icon: "🥜", unit: "200 г" },
+  { keys: ["мед", "мёд", "варень", "джем"], cat: "Продукты", icon: "🍯", unit: "300 г" },
+  { keys: ["молок", "кефир", "ряженк", "сливк"], cat: "Продукты", icon: "🥛", unit: "1 л" },
+  { keys: ["вод"], cat: "Напитки", icon: "💧", unit: "1.5 л" },
+  { keys: ["сок", "морс", "компот", "нектар"], cat: "Напитки", icon: "🧃", unit: "1 л" },
+  { keys: ["чай"], cat: "Напитки", icon: "🫖", unit: "1 уп" },
+  { keys: ["кофе", "капучино"], cat: "Напитки", icon: "☕", unit: "1 уп" },
+  { keys: ["лимонад", "кол", "газировк", "энергетик", "спрайт", "фанта"], cat: "Напитки", icon: "🥤", unit: "1 л" },
+  { keys: ["мыл", "шампун", "гель", "бальзам", "крем"], cat: "Бытовое", icon: "🧼", unit: "1 шт" },
+  { keys: ["бумаг", "салфетк", "полотенц"], cat: "Бытовое", icon: "🧻", unit: "1 уп" },
+  { keys: ["паст", "щетк"], cat: "Бытовое", icon: "🪥", unit: "1 шт" },
+  { keys: ["порошок", "стирк", "капсул"], cat: "Бытовое", icon: "🧺", unit: "1 уп" },
+  { keys: ["губк", "тряпк", "средств", "фейри", "пылесос", "швабр"], cat: "Бытовое", icon: "🧽", unit: "1 шт" },
+  { keys: ["батарейк", "лампочк", "зарядк", "кабель", "наушник"], cat: "Бытовое", icon: "🔋", unit: "1 шт" },
+  { keys: ["таблетк", "витамин", "лекарств", "парацетамол", "ибупрофен"], cat: "Аптека", icon: "💊", unit: "1 уп" },
+  { keys: ["бинт", "пластыр", "ват"], cat: "Аптека", icon: "🩹", unit: "1 уп" },
+  { keys: ["капл", "спрей", "маз", "сироп"], cat: "Аптека", icon: "🧴", unit: "1 шт" }
+];
+
+// Умный подбор иконки для ЛЮБОГО неизвестного слова (по хешу слова)
+const fallbackIcons = [
+  { cat: "Продукты", icon: "🥗", unit: "1 шт" },
+  { cat: "Продукты", icon: "🍱", unit: "1 шт" },
+  { cat: "Продукты", icon: "🥫", unit: "1 шт" },
+  { cat: "Продукты", icon: "🥪", unit: "1 шт" },
+  { cat: "Напитки", icon: "🧋", unit: "1 л" },
+  { cat: "Бытовое", icon: "🧴", unit: "1 шт" },
+  { cat: "Бытовое", icon: "📦", unit: "1 шт" },
+  { cat: "Продукты", icon: "🛒", unit: "1 шт" }
 ];
 
 function detectCustom(text) {
-  const lower = text.toLowerCase();
-  for (const item of keywords) {
+  const lower = text.toLowerCase().trim();
+  for (const item of exactRules) {
     if (item.keys.some(k => lower.includes(k))) {
       return { cat: item.cat, icon: item.icon, unit: item.unit };
     }
   }
-  return { cat: "Продукты", icon: "🛍️", unit: "1 шт" };
+  // Для любого нового слова подбираем уникальную стабильную иконку
+  let hash = 0;
+  for (let i = 0; i < lower.length; i++) {
+    hash = lower.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const picked = fallbackIcons[Math.abs(hash) % fallbackIcons.length];
+  return { cat: picked.cat, icon: picked.icon, unit: picked.unit };
 }
-
-let catalog = JSON.parse(localStorage.getItem("buylist_catalog_v3")) || defaultCatalog;
-let cart = JSON.parse(localStorage.getItem("buylist_cart_v3")) || [];
-let history = JSON.parse(localStorage.getItem("buylist_history_v3")) || [];
+let catalog = JSON.parse(localStorage.getItem("buylist_catalog_v4")) || defaultCatalog;
+let cart = JSON.parse(localStorage.getItem("buylist_cart_v4")) || [];
+let history = JSON.parse(localStorage.getItem("buylist_history_v4")) || [];
 let activeCategory = "Все";
 let discount = 0;
 let buyMode = "В магазине";
@@ -57,9 +116,9 @@ const grid = document.getElementById("catalogGrid");
 const searchInput = document.getElementById("searchInput");
 
 function saveState() {
-  localStorage.setItem("buylist_catalog_v3", JSON.stringify(catalog));
-  localStorage.setItem("buylist_cart_v3", JSON.stringify(cart));
-  localStorage.setItem("buylist_history_v3", JSON.stringify(history));
+  localStorage.setItem("buylist_catalog_v4", JSON.stringify(catalog));
+  localStorage.setItem("buylist_cart_v4", JSON.stringify(cart));
+  localStorage.setItem("buylist_history_v4", JSON.stringify(history));
 }
 
 function renderCatalog() {
@@ -84,6 +143,7 @@ function renderCatalog() {
     </div>
   `).join("");
 }
+
 function addToCart(id) {
   const product = catalog.find(p => p.id === id);
   const existing = cart.find(c => c.id === id);
