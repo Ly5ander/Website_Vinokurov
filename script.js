@@ -1,4 +1,3 @@
-// Базовый каталог товаров
 const defaultCatalog = [
   { id: 1, name: "Молоко 3.2% (1 л)", desc: "Пастеризованное коровье молоко высшего сорта.", price: 95, cat: "Продукты", icon: "🥛" },
   { id: 2, name: "Хлеб зерновой (400 г)", desc: "Свежий нарезной хлеб с семенами подсолнечника и льна.", price: 65, cat: "Продукты", icon: "🍞" },
@@ -14,7 +13,6 @@ const defaultCatalog = [
   { id: 12, name: "Витамин C (20 таб)", desc: "Шипучие таблетки для поддержки иммунитета.", price: 290, cat: "Аптека", icon: "💊" }
 ];
 
-// Расширенный словарь: точная иконка и единица измерения для популярных слов
 const exactRules = [
   { keys: ["яблок"], cat: "Продукты", icon: "🍎", unit: "1 кг" },
   { keys: ["банан"], cat: "Продукты", icon: "🍌", unit: "1 кг" },
@@ -77,7 +75,6 @@ const exactRules = [
   { keys: ["капл", "спрей", "маз", "сироп"], cat: "Аптека", icon: "🧴", unit: "1 шт" }
 ];
 
-// Умный подбор иконки для ЛЮБОГО неизвестного слова (по хешу слова)
 const fallbackIcons = [
   { cat: "Продукты", icon: "🥗", unit: "1 шт" },
   { cat: "Продукты", icon: "🍱", unit: "1 шт" },
@@ -96,7 +93,6 @@ function detectCustom(text) {
       return { cat: item.cat, icon: item.icon, unit: item.unit };
     }
   }
-  // Для любого нового слова подбираем уникальную стабильную иконку
   let hash = 0;
   for (let i = 0; i < lower.length; i++) {
     hash = lower.charCodeAt(i) + ((hash << 5) - hash);
@@ -104,9 +100,10 @@ function detectCustom(text) {
   const picked = fallbackIcons[Math.abs(hash) % fallbackIcons.length];
   return { cat: picked.cat, icon: picked.icon, unit: picked.unit };
 }
-let catalog = JSON.parse(localStorage.getItem("buylist_catalog_v4")) || defaultCatalog;
-let cart = JSON.parse(localStorage.getItem("buylist_cart_v4")) || [];
-let history = JSON.parse(localStorage.getItem("buylist_history_v4")) || [];
+let catalog = JSON.parse(localStorage.getItem("buylist_catalog_v5")) || defaultCatalog;
+let cart = JSON.parse(localStorage.getItem("buylist_cart_v5")) || [];
+let history = JSON.parse(localStorage.getItem("buylist_history_v5")) || [];
+let budgetLimit = parseInt(localStorage.getItem("buylist_budget_v5")) || 2000;
 let activeCategory = "Все";
 let discount = 0;
 let buyMode = "В магазине";
@@ -114,11 +111,23 @@ let payMethod = "Картой";
 
 const grid = document.getElementById("catalogGrid");
 const searchInput = document.getElementById("searchInput");
+const budgetInput = document.getElementById("budgetInput");
+budgetInput.value = budgetLimit;
+
+function showToast(msg) {
+  const container = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
 
 function saveState() {
-  localStorage.setItem("buylist_catalog_v4", JSON.stringify(catalog));
-  localStorage.setItem("buylist_cart_v4", JSON.stringify(cart));
-  localStorage.setItem("buylist_history_v4", JSON.stringify(history));
+  localStorage.setItem("buylist_catalog_v5", JSON.stringify(catalog));
+  localStorage.setItem("buylist_cart_v5", JSON.stringify(cart));
+  localStorage.setItem("buylist_history_v5", JSON.stringify(history));
+  localStorage.setItem("buylist_budget_v5", budgetLimit);
 }
 
 function renderCatalog() {
@@ -144,15 +153,33 @@ function renderCatalog() {
   `).join("");
 }
 
-function addToCart(id) {
+function addToCart(id, silent = false) {
   const product = catalog.find(p => p.id === id);
+  if (!product) return;
   const existing = cart.find(c => c.id === id);
   if (existing) {
     existing.qty++;
   } else {
     cart.push({ ...product, qty: 1, bought: false });
   }
+  if (!silent) showToast(`${product.icon} Добавлено: ${product.name}`);
   updateUI();
+}
+
+// Готовые наборы
+function applyPreset(type) {
+  const presets = {
+    breakfast: new Array(1, 2, 5, 6),
+    dinner: new Array(3, 4, 7),
+    clean: new Array(9, 10, 11)
+  };
+  const labels = {
+    breakfast: "🍳 Набор «На завтрак» добавлен в список!",
+    dinner: "🍗 Набор «На ужин» добавлен в список!",
+    clean: "🧼 Набор «Для уборки» добавлен в список!"
+  };
+  (presets[type] || []).forEach(id => addToCart(id, true));
+  showToast(labels[type]);
 }
 
 const customName = document.getElementById("customName");
@@ -192,6 +219,7 @@ document.getElementById("customAddBtn").addEventListener("click", () => {
 
   catalog.unshift(newProduct);
   cart.push({ ...newProduct, qty: 1, bought: false });
+  showToast(`${info.icon} Добавлено: ${fullName}`);
 
   customName.value = "";
   customWeight.value = "";
@@ -227,6 +255,19 @@ function updateUI() {
   document.getElementById("cartTotalTop").textContent = `${totalSum} ₽`;
   document.getElementById("modalTotal").textContent = `${totalSum} ₽`;
   document.getElementById("historyCount").textContent = history.length;
+
+  // Проверка лимита бюджета
+  const cartBtn = document.getElementById("cartBtn");
+  const budgetStatus = document.getElementById("budgetStatus");
+  if (budgetLimit > 0 && totalSum > budgetLimit) {
+    cartBtn.classList.add("over-budget");
+    budgetStatus.classList.add("warn");
+    budgetStatus.textContent = `Превышение бюджета на ${totalSum - budgetLimit} ₽ ⚠️`;
+  } else {
+    cartBtn.classList.remove("over-budget");
+    budgetStatus.classList.remove("warn");
+    budgetStatus.textContent = `В рамках бюджета (${budgetLimit} ₽) ✓`;
+  }
 
   const cartList = document.getElementById("cartItemsList");
   if (cart.length === 0) {
@@ -266,19 +307,31 @@ function updateUI() {
   saveState();
 }
 
+budgetInput.addEventListener("input", () => {
+  budgetLimit = Math.max(0, parseInt(budgetInput.value) || 0);
+  updateUI();
+});
+
+document.getElementById("copyListBtn").addEventListener("click", () => {
+  if (cart.length === 0) return showToast("Список пуст!");
+  const lines = cart.map(i => `${i.bought ? "✅" : "⬜"} ${i.icon} ${i.name} ×${i.qty} — ${i.price * i.qty} ₽`);
+  const text = `🛒 Мой список покупок BuyList:\n\n${lines.join("\n")}\n\n💰 Итого: ${calcTotal()} ₽`;
+  navigator.clipboard.writeText(text).then(() => showToast("📋 Список скопирован для отправки!"));
+});
+
 document.getElementById("applyPromoBtn").addEventListener("click", () => {
   const code = document.getElementById("promoInput").value.trim().toUpperCase();
   if (code === "SALE15") {
     discount = 0.15;
-    alert("Скидка 15% применена!");
+    showToast("🎉 Скидка 15% применена!");
     updateUI();
   } else {
-    alert("Неверный промокод. Попробуйте SALE15");
+    showToast("❌ Неверный промокод. Попробуйте SALE15");
   }
 });
 
 document.getElementById("checkoutBtn").addEventListener("click", () => {
-  if (cart.length === 0) return alert("Добавьте товары в список!");
+  if (cart.length === 0) return showToast("Добавьте товары в список!");
   const summary = cart.map(i => `${i.name} ×${i.qty}`).join(", ");
   history.unshift({
     num: Math.floor(1000 + Math.random() * 9000),
@@ -293,6 +346,7 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
   document.getElementById("promoInput").value = "";
   updateUI();
   closeModals();
+  showToast("✅ Чек сохранён в историю!");
   document.getElementById("historyModal").classList.add("open");
 });
 

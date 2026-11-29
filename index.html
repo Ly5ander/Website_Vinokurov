@@ -15,6 +15,11 @@
         <span class="brand-sub">Умный список покупок и расчёт бюджета</span>
       </div>
       <div class="topbar-actions">
+        <div class="budget-box" title="Укажите лимит трат на магазин">
+          <span>Лимит:</span>
+          <input type="number" id="budgetInput" value="2000" min="0" step="100">
+          <span>₽</span>
+        </div>
         <button id="historyBtn" class="btn-outline">Чеки (<span id="historyCount">0</span>)</button>
         <button id="cartBtn" class="btn-primary">
           Список (<span id="cartCount">0</span>) • <span id="cartTotalTop">0 ₽</span>
@@ -26,14 +31,25 @@
   <main class="container">
     <!-- Баннер -->
     <section class="banner">
-      <h2>Скидка 15% по карте покупателя BuyList</h2>
-      <p>Введите промокод <strong>SALE15</strong> в списке покупок для пересчёта бюджета</p>
+      <div>
+        <h2>Скидка 15% по карте покупателя BuyList</h2>
+        <p>Введите промокод <strong>SALE15</strong> в списке покупок для пересчёта бюджета</p>
+      </div>
+      <div id="budgetStatus" class="budget-badge">Бюджет в норме ✓</div>
+    </section>
+
+    <!-- Готовые наборы в 1 клик -->
+    <section class="presets">
+      <span class="presets-label">Быстрые наборы:</span>
+      <button class="preset-btn" onclick="applyPreset('breakfast')">🍳 На завтрак</button>
+      <button class="preset-btn" onclick="applyPreset('dinner')">🍗 На ужин</button>
+      <button class="preset-btn" onclick="applyPreset('clean')">🧼 Для уборки</button>
     </section>
 
     <!-- Добавление своего товара -->
     <section class="custom-add">
       <span id="customPreview" class="custom-icon">🛍️</span>
-      <input type="text" id="customName" placeholder="Добавить свой товар (например: Яблоко, Мыло...)">
+      <input type="text" id="customName" placeholder="Добавить свой товар (например: Помидор, Мыло...)">
       <input type="text" id="customWeight" placeholder="Вес / шт (1 кг)">
       <input type="number" id="customPrice" placeholder="Цена ₽" min="0">
       <button id="customAddBtn" class="btn-primary">+ Добавить</button>
@@ -88,7 +104,10 @@
       </div>
 
       <div class="modal-footer">
-        <div class="total-line">Итого: <span id="modalTotal">0 ₽</span></div>
+        <div class="total-line">
+          <span>Итого: <span id="modalTotal">0 ₽</span></span>
+          <button id="copyListBtn" class="btn-soft" title="Скопировать текстом">📋 Скопировать</button>
+        </div>
         <button id="checkoutBtn" class="btn-primary full-width">Завершить и сохранить чек</button>
       </div>
     </div>
@@ -104,6 +123,9 @@
       <div id="historyList" class="history-list"></div>
     </div>
   </div>
+
+  <!-- Контейнер для красивых уведомлений -->
+  <div id="toastContainer" class="toast-container"></div>
 
   <script src="script.js"></script>
 </body>
