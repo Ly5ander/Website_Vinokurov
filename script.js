@@ -138,20 +138,27 @@ function renderCatalog() {
     return matchCat && matchText;
   });
 
-  grid.innerHTML = filtered.map(item => `
-    <div class="card">
-      <div class="card-img">${item.icon}</div>
-      <div class="card-body">
-        <h4 class="card-title">${item.name}</h4>
-        <p class="card-desc">${item.desc}</p>
-        <div class="card-footer">
-          <span class="card-price">${item.price} ₽</span>
-          <button class="btn-soft" onclick="addToCart(${item.id})">В список</button>
+  grid.innerHTML = filtered.map(item => {
+    const inCart = cart.find(c => c.id === item.id);
+    const btnText = inCart ? "В списке (" + inCart.qty + ") ✓" : "В список";
+    const btnStyle = inCart ? "background:#16a34a;color:#fff;" : "";
+
+    return `
+      <div class="card">
+        <div class="card-img">${item.icon}</div>
+        <div class="card-body">
+          <h4 class="card-title">${item.name}</h4>
+          <p class="card-desc">${item.desc}</p>
+          <div class="card-footer">
+            <span class="card-price">${item.price} ₽</span>
+            <button class="btn-soft" style="${btnStyle}" onclick="addToCart(${item.id})">${btnText}</button>
+          </div>
         </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
+
 
 function addToCart(id, silent = false) {
   const product = catalog.find(p => p.id === id);
@@ -305,6 +312,7 @@ function updateUI() {
   }
 
   saveState();
+  renderCatalog();
 }
 
 budgetInput.addEventListener("input", () => {
