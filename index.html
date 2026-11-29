@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мой сайт</title>
+  <title>BuyList — Список покупок</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Добро пожаловать на сайт!</h1>
-  </header>
+  <div class="app">
+    <header>
+      <h1>🛒 BuyList</h1>
+      <p id="counter">Куплено: 0 из 0</p>
+    </header>
 
-  <main>
-    <p>Это стартовая страница проекта Website_Vinokurov.</p>
-    <button id="btn">Нажми меня</button>
-  </main>
+    <div class="input-group">
+      <input type="text" id="itemInput" placeholder="Что нужно купить?">
+      <button id="addBtn">+</button>
+    </div>
+
+    <ul id="shoppingList"></ul>
+  </div>
 
   <script src="script.js"></script>
 </body>
