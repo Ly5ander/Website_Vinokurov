@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Шапка -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
@@ -17,7 +16,8 @@
       <div class="topbar-actions">
         <div class="wallet-box" title="Ваш текущий баланс">
           <span>💳 Баланс: <strong id="balanceDisplay">2000 ₽</strong></span>
-          <button id="topUpBtn" class="topup-btn" title="Пополнить баланс">+ Пополнить</button>
+          <button id="topUpBtn" class="topup-btn">+ Пополнить</button>
+          <button id="withdrawBtn" class="withdraw-btn">- Списать</button>
         </div>
         <button id="historyBtn" class="btn-outline">Чеки (<span id="historyCount">0</span>)</button>
         <button id="cartBtn" class="btn-primary">
@@ -28,7 +28,6 @@
   </header>
 
   <main class="container">
-    <!-- Баннер -->
     <section class="banner">
       <div>
         <h2>Скидка 15% по карте покупателя BuyList</h2>
@@ -37,7 +36,6 @@
       <div id="budgetStatus" class="budget-badge">Хватает на покупки ✓</div>
     </section>
 
-    <!-- Готовые наборы в 1 клик -->
     <section class="presets">
       <span class="presets-label">Быстрые наборы:</span>
       <button class="preset-btn" onclick="applyPreset('breakfast')">🍳 На завтрак</button>
@@ -45,7 +43,6 @@
       <button class="preset-btn" onclick="applyPreset('clean')">🧼 Для уборки</button>
     </section>
 
-    <!-- Добавление своего товара -->
     <section class="custom-add">
       <span id="customPreview" class="custom-icon">🛍️</span>
       <input type="text" id="customName" placeholder="Добавить свой товар (например: Помидор, Мыло...)">
@@ -54,7 +51,6 @@
       <button id="customAddBtn" class="btn-primary">+ Добавить</button>
     </section>
 
-    <!-- Поиск и категории -->
     <section class="controls">
       <input type="text" id="searchInput" class="search-box" placeholder="Поиск товаров в каталоге...">
       <div class="categories" id="categoryTabs">
@@ -66,45 +62,41 @@
       </div>
     </section>
 
-    <!-- Сетка товаров -->
     <section class="catalog-grid" id="catalogGrid"></section>
   </main>
 
-  <!-- Модальное окно: Пополнение баланса -->
   <div class="modal-backdrop" id="walletModal">
-    <div class="modal" style="max-width: 380px;">
+    <div class="modal" style="max-width: 400px;">
       <div class="modal-header">
-        <h3>Пополнить кошелёк</h3>
+        <h3>Управление кошельком</h3>
         <button class="close-btn" onclick="closeModals()">✕</button>
       </div>
-      <p style="font-size:13px;color:#64748b;margin-top:0;">Текущий баланс: <strong id="walletModalBalance">2000 ₽</strong></p>
+      <p style="font-size:13px;color:#64748b;margin-top:0;">Баланс: <strong id="walletModalBalance">2000 ₽</strong></p>
       <div class="quick-sums">
         <button type="button" class="btn-soft" onclick="addMoney(500)">+500 ₽</button>
         <button type="button" class="btn-soft" onclick="addMoney(1000)">+1000 ₽</button>
-        <button type="button" class="btn-soft" onclick="addMoney(3000)">+3000 ₽</button>
+        <button type="button" class="btn-soft-red" onclick="withdrawMoney(500)">-500 ₽</button>
+        <button type="button" class="btn-soft-red" onclick="withdrawMoney(1000)">-1000 ₽</button>
       </div>
       <div class="promo-row">
-        <input type="number" id="depositInput" placeholder="Другая сумма (₽)" min="1">
-        <button id="confirmDepositBtn" class="btn-primary" style="border-radius:10px;">Внести</button>
+        <input type="number" id="depositInput" placeholder="Сумма (₽)" min="1">
+        <button id="confirmDepositBtn" class="btn-primary" style="border-radius:10px;">+ Внести</button>
+        <button id="confirmWithdrawBtn" class="btn-primary over-budget" style="border-radius:10px;">- Списать</button>
       </div>
     </div>
   </div>
 
-  <!-- Модальное окно: Список покупок / Чек -->
   <div class="modal-backdrop" id="cartModal">
     <div class="modal">
       <div class="modal-header">
         <h3>Мой список покупок</h3>
         <button class="close-btn" onclick="closeModals()">✕</button>
       </div>
-
       <div id="cartItemsList" class="cart-list"></div>
-
       <div class="promo-row">
         <input type="text" id="promoInput" placeholder="Промокод (SALE15)">
         <button id="applyPromoBtn" class="btn-soft">Ок</button>
       </div>
-
       <div class="option-group">
         <label>Формат покупки:</label>
         <div class="pill-row">
@@ -113,7 +105,6 @@
         </div>
         <input type="text" id="storeInput" value="Супермаркет у дома" placeholder="Название магазина или адрес">
       </div>
-
       <div class="option-group">
         <label>Оплата:</label>
         <div class="pill-row">
@@ -121,11 +112,10 @@
           <button type="button" class="pay-pill" data-pay="Наличными">Наличными</button>
         </div>
       </div>
-
       <div class="modal-footer">
         <div class="total-line">
           <span>Итого: <span id="modalTotal">0 ₽</span></span>
-          <button id="copyListBtn" class="btn-soft" title="Скопировать текстом">📋 Скопировать</button>
+          <button id="copyListBtn" class="btn-soft">📋 Скопировать</button>
         </div>
         <div id="modalBalanceHint" style="font-size:12px;color:#64748b;margin-bottom:10px;"></div>
         <button id="checkoutBtn" class="btn-primary full-width">Оплатить и сохранить чек</button>
@@ -133,7 +123,6 @@
     </div>
   </div>
 
-  <!-- Модальное окно: История чеков -->
   <div class="modal-backdrop" id="historyModal">
     <div class="modal">
       <div class="modal-header">
@@ -144,9 +133,7 @@
     </div>
   </div>
 
-  <!-- Уведомления -->
   <div id="toastContainer" class="toast-container"></div>
-
   <script src="script.js"></script>
 </body>
 </html>

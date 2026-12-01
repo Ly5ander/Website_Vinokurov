@@ -385,3 +385,26 @@ body {
   box-shadow: 0 10px 25px rgba(0,0,0,0.2);
   border-left: 4px solid var(--accent);
 }
+.withdraw-btn {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.withdraw-btn:hover { opacity: 0.9; }
+
+.btn-soft-red {
+  background: #fee2e2;
+  color: var(--danger);
+  border: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-soft-red:hover { background: #fecaca; }

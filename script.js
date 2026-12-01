@@ -401,3 +401,22 @@ function closeModals() {
 }
 
 updateUI();
+function withdrawMoney(amount) {
+  const sum = parseInt(amount) || 0;
+  if (sum <= 0) return showToast("Введите корректную сумму!");
+  if (sum > balance) return showToast(`❌ Недостаточно средств! Баланс: ${balance} ₽`);
+  balance -= sum;
+  showToast(`💸 Списано -${sum} ₽. Остаток: ${balance} ₽`);
+  updateUI();
+}
+
+document.getElementById("withdrawBtn").addEventListener("click", () => {
+  document.getElementById("walletModal").classList.add("open");
+});
+
+document.getElementById("confirmWithdrawBtn").addEventListener("click", () => {
+  const inp = document.getElementById("depositInput");
+  withdrawMoney(inp.value);
+  inp.value = "";
+  closeModals();
+});
